@@ -3,91 +3,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pricing Plans | Mujtaba Alam</title>
-    <meta name="description" content="Choose a web development package that fits your needs and budget, from starter portfolios to professional business websites.">
+    <title>Pricing | Web, Design & AI Video Services | Mujtaba Alam</title>
+    <meta name="description" content="View clear pricing for website development, graphic design, AI video production, brand identity, logo design, and visual design services by Mujtaba Alam.">
     <link rel="icon" type="image/jpeg" href="images/mujtaba.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
-    <link rel="stylesheet" href="css/styl.css">
     <link rel="stylesheet" href="css/pricing.css">
-    <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-YRDWZHL5QX"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-YRDWZHL5QX');
-</script>
 </head>
-<body class="order-page-bg">
-    <div class="container pricing-page-container">
-        <h2 class="animate-on-scroll">Choose Your Starting Point</h2>
-        <p class="section-subtitle animate-on-scroll">Select a base package, and we'll customize it to fit your exact needs in the next step.</p>
-        
-        <div class="pricing-grid">
-            <!-- In pricing.html -->
+<body>
+    <main class="container pricing-page-container">
+        <a href="index.html" class="back-to-home"><i class="fas fa-arrow-left"></i> Back to portfolio</a>
+        <header class="pricing-hero">
+            <p class="eyebrow">Simple, transparent pricing</p>
+            <h1>Choose the service that fits your next idea.</h1>
+            <p>Pick a website plan or start a creative-service order. Every creative service includes Starter, Professional, and Premium options.</p>
+        </header>
 
-<!-- Starter Plan -->
-<div class="pricing-card neumorphic-outset animate-on-scroll">
-    <h3>Starter Portfolio</h3>
-    <div class="pricing-price">₹4,999</div>
-    <ul class="pricing-features">
-        <li><i class="fas fa-check"></i> 1-3 Pages</li>
-        <li><i class="fas fa-check"></i> Responsive Design</li>
-        <li><i class="fas fa-check"></i> Contact Form</li>
-        <li><i class="fas fa-times"></i> Advanced Features</li>
-    </ul>
-    <a href="templates.html?plan=starter" class="neumorphic-btn primary">Select Plan</a>
-</div>
+        <section class="pricing-section" aria-labelledby="website-pricing">
+            <div class="section-heading"><h2 id="website-pricing">Website development</h2><p>Choose a plan, select a template, and customize it to your needs.</p></div>
+            <div class="pricing-grid website-grid">
+                <article class="pricing-card"><h3>Starter Portfolio</h3><div class="pricing-price">₹4,999</div><ul class="pricing-features"><li><i class="fas fa-check"></i> 1–3 pages</li><li><i class="fas fa-check"></i> Responsive design</li><li><i class="fas fa-check"></i> Contact form</li></ul><a href="templates.html?plan=starter" class="neumorphic-btn">Choose Starter</a></article>
+                <article class="pricing-card featured"><p class="card-label">Most popular</p><h3>Pro Business</h3><div class="pricing-price">₹9,999</div><ul class="pricing-features"><li><i class="fas fa-check"></i> 4–7 pages</li><li><i class="fas fa-check"></i> Custom design</li><li><i class="fas fa-check"></i> Project gallery and basic SEO</li></ul><a href="templates.html?plan=pro" class="neumorphic-btn">Choose Pro</a></article>
+                <article class="pricing-card"><h3>Advanced</h3><div class="pricing-price">₹19,999</div><ul class="pricing-features"><li><i class="fas fa-check"></i> 8–15 pages</li><li><i class="fas fa-check"></i> Blog integration</li><li><i class="fas fa-check"></i> Advanced features and priority support</li></ul><a href="templates.html?plan=advanced" class="neumorphic-btn">Choose Advanced</a></article>
+                <article class="pricing-card"><h3>AI Custom</h3><div class="pricing-price">From ₹7,999</div><ul class="pricing-features"><li><i class="fas fa-check"></i> AI-generated concept</li><li><i class="fas fa-check"></i> Tailored page structure</li><li><i class="fas fa-check"></i> Dynamic feature suggestions</li></ul><a href="templates.html?plan=ai" class="neumorphic-btn">Build with AI</a></article>
+            </div>
+        </section>
 
-<!-- Pro Plan (Featured) -->
-<div class="pricing-card neumorphic-outset featured animate-on-scroll" style="animation-delay: 0.2s;">
-    <h3>Pro Business</h3>
-    <div class="pricing-price">₹9,999</div>
-    <ul class="pricing-features">
-        <li><i class="fas fa-check"></i> 4-7 Pages</li>
-        <li><i class="fas fa-check"></i> Custom Design</li>
-        <li><i class="fas fa-check"></i> Project Gallery</li>
-        <li><i class="fas fa-check"></i> Basic SEO</li>
-    </ul>
-    <a href="templates.html?plan=pro" class="neumorphic-btn primary">Select Plan</a>
-</div>
-
-<!-- Advanced Plan -->
-<div class="pricing-card neumorphic-outset animate-on-scroll" style="animation-delay: 0.4s;">
-    <h3>Advanced</h3>
-    <div class="pricing-price">₹19,999</div>
-    <ul class="pricing-features">
-        <li><i class="fas fa-check"></i> 8-15 Pages</li>
-        <li><i class="fas fa-check"></i> Blog Integration</li>
-        <li><i class="fas fa-check"></i> Advanced Features</li>
-        <li><i class="fas fa-check"></i> Priority Support</li>
-    </ul>
-    <a href="templates.html?plan=advanced" class="neumorphic-btn primary">Select Plan</a>
-</div>
-
-<!-- NEW: AI Custom Plan -->
-<div class="pricing-card neumorphic-outset ai-custom-plan animate-on-scroll" id="ai-custom-plan" style="animation-delay: 0.6s;">
-    <div class="ai-badge"><i class="fas fa-magic"></i> AI Powered</div>
-    <h3>AI Custom</h3>
-    <div class="pricing-price">From ₹7,999</div>
-    <ul class="pricing-features">
-        <li><i class="fas fa-check"></i> AI-Generated Design Concept</li>
-        <li><i class="fas fa-check"></i> Custom Page Structure</li>
-        <li><i class="fas fa-check"></i> Tailored Feature Suggestions</li>
-        <li><i class="fas fa-check"></i> Dynamic Pricing</li>
-    </ul>
-    <!-- This links to templates.html with a special 'ai' plan -->
-    <a href="templates.html?plan=ai" class="neumorphic-btn primary">Build with AI</a>
-</div>
-        </div>
-        <div class="back-to-home-container">
-            <a href="index.html" class="back-to-home"><i class="fas fa-arrow-left"></i> Back to Main Site</a>
-        </div>
-    </div>
-    <script src="js/script.js"></script> <!-- For animations -->
+        <section class="pricing-section" aria-labelledby="creative-pricing">
+            <div class="section-heading"><h2 id="creative-pricing">Creative and AI services</h2><p>Select a service to start your order. The listed amount is based on the package you choose.</p></div>
+            <div class="pricing-grid creative-grid">
+                <article class="pricing-card creative-card"><i class="fas fa-pen-nib card-icon"></i><h3>Graphic Design</h3><div class="price-tiers"><span>Starter <strong>₹2,499</strong></span><span>Professional <strong>₹3,749</strong></span><span>Premium <strong>₹4,998</strong></span></div><a href="service-order.html?service=graphic-design" class="neumorphic-btn">Order Graphic Design</a></article>
+                <article class="pricing-card creative-card"><i class="fas fa-film card-icon"></i><h3>AI Video Production</h3><div class="price-tiers"><span>Starter <strong>₹4,999</strong></span><span>Professional <strong>₹7,499</strong></span><span>Premium <strong>₹9,998</strong></span></div><a href="service-order.html?service=ai-video-production" class="neumorphic-btn">Order AI Video</a></article>
+                <article class="pricing-card creative-card"><i class="fas fa-gem card-icon"></i><h3>Brand Identity</h3><div class="price-tiers"><span>Starter <strong>₹6,999</strong></span><span>Professional <strong>₹10,499</strong></span><span>Premium <strong>₹13,998</strong></span></div><a href="service-order.html?service=brand-identity" class="neumorphic-btn">Order Brand Identity</a></article>
+                <article class="pricing-card creative-card"><i class="fas fa-signature card-icon"></i><h3>Logo Design</h3><div class="price-tiers"><span>Starter <strong>₹1,999</strong></span><span>Professional <strong>₹2,999</strong></span><span>Premium <strong>₹3,998</strong></span></div><a href="service-order.html?service=logo-design" class="neumorphic-btn">Order Logo Design</a></article>
+                <article class="pricing-card creative-card"><i class="fas fa-eye card-icon"></i><h3>Visual Design</h3><div class="price-tiers"><span>Starter <strong>₹2,999</strong></span><span>Professional <strong>₹4,499</strong></span><span>Premium <strong>₹5,998</strong></span></div><a href="service-order.html?service=visual-design" class="neumorphic-btn">Order Visual Design</a></article>
+            </div>
+        </section>
+        <p class="pricing-note">Prices are estimates and may change if a project needs additional scope, assets, or revisions.</p>
+    </main>
 </body>
 </html>
