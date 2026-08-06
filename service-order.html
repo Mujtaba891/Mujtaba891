@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order a Creative Service | Mujtaba Alam</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+    <link rel="stylesheet" href="css/order.css">
+</head>
+<body class="order-page-bg">
+    <main class="quiz-container neumorphic-outset" id="service-order-app" style="display:none; max-width:960px;">
+        <a href="services.html" class="back-to-home"><i class="fas fa-arrow-left"></i> Back to services</a>
+        <div class="quiz-layout-wrapper">
+            <section class="quiz-main-column">
+                <div class="quiz-header">
+                    <h2 id="service-title">Order a Service</h2>
+                    <p id="service-intro" class="section-subtitle"></p>
+                </div>
+                <form id="service-order-form">
+                    <div id="service-form-fields" class="options-grid"></div>
+                    <p id="service-order-error" class="validation-error" style="display:none; color:var(--danger-color); text-align:center; margin-top:15px;"></p>
+                    <div class="quiz-navigation">
+                        <a href="services.html" class="neumorphic-btn">Cancel</a>
+                        <div>
+                            <button class="neumorphic-btn" type="button" id="service-order-pay-later">Pay Later</button>
+                            <button class="neumorphic-btn primary" type="submit" id="service-order-submit">Proceed to Checkout</button>
+                        </div>
+                    </div>
+                </form>
+            </section>
+            <aside class="quiz-summary-column">
+                <div class="order-summary-box neumorphic-inset">
+                    <h4><i class="fas fa-shopping-cart"></i> Order Summary</h4>
+                    <div class="summary-item"><span>Service</span><strong id="summary-service">—</strong></div>
+                    <div class="summary-item"><span>Package</span><strong id="summary-package">Starter</strong></div>
+                    <hr>
+                    <div class="summary-total"><p>Estimated Price</p><h3 id="summary-price">₹0</h3></div>
+                    <p class="section-subtitle">Final scope and delivery schedule will be confirmed after review.</p>
+                </div>
+            </aside>
+        </div>
+    </main>
+    <div id="loading-spinner" style="display:none;"><div class="spinner"></div><p>Creating your order...</p></div>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="js/service-order.js"></script>
+</body>
+</html>
