@@ -5,12 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Orders — Mujtaba Alam</title>
     <meta name="robots" content="noindex, nofollow">
-    <link rel="icon" type="image/webp" href="images/mujtaba.webp">
+    <link rel="icon" type="image/jpeg" href="images/mujtaba.jpg">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/my-orders.css">
+
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-YRDWZHL5QX"></script>
     <script>
@@ -20,42 +24,105 @@
       gtag('config', 'G-YRDWZHL5QX');
     </script>
 </head>
-<body class="order-page-bg">
+<body class="orders-page">
     <div class="bg-orb orb-1" aria-hidden="true"></div>
+    <div class="bg-orb orb-2" aria-hidden="true"></div>
 
-    <main class="container my-orders-container section-pad">
-        <a href="index.html" class="neu-btn small back-link"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
-
-        <div class="section-head animate-on-scroll">
-            <span class="eyebrow">Client Dashboard</span>
-            <h2>Pending Orders</h2>
-            <p class="section-sub">Saved projects awaiting confirmation or checkout.</p>
-        </div>
-        <div id="pending-orders-container" class="orders-list-container">
-            <div class="neu-card order-card" id="loading-pending-placeholder">
-                <div class="spinner"></div>
-                <p>Loading pending orders...</p>
+    <!-- Floating Glass Header -->
+    <header class="site-header">
+        <div class="container nav-pill glass-panel">
+            <a href="index.html#home" class="brand-logo">Mujtaba<span>.</span></a>
+            <nav class="nav-desktop" aria-label="Main Navigation">
+                <a href="index.html#home">Home</a>
+                <a href="index.html#about">About</a>
+                <a href="index.html#services">Services</a>
+                <a href="projects.html">Projects</a>
+                <a href="blogs.html">Blogs</a>
+                <a href="my-orders.html" class="active">My Orders</a>
+                <a href="index.html#contact">Contact</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="pricing.html" class="neu-btn primary small">Start a Project</a>
+                <button class="hamburger neu-icon-btn" aria-label="Open Menu" aria-expanded="false">
+                    <i class="fas fa-bars"></i>
+                </button>
             </div>
         </div>
+    </header>
 
-        <hr class="section-divider">
-
-        <div class="section-head animate-on-scroll">
-            <h2>Project History &amp; Updates</h2>
-            <p class="section-sub">Track active and completed projects or request post-launch updates.</p>
+    <!-- Mobile Drawer -->
+    <aside class="mobile-drawer glass-panel" aria-hidden="true">
+        <div class="drawer-header">
+            <span class="brand-logo">Mujtaba<span>.</span></span>
+            <button class="close-drawer neu-icon-btn" aria-label="Close Menu"><i class="fas fa-times"></i></button>
         </div>
-        <div id="completed-orders-container" class="orders-list-container">
-            <div class="neu-card order-card" id="loading-completed-placeholder">
-                <div class="spinner"></div>
-                <p>Loading project history...</p>
-            </div>
+        <nav class="nav-mobile">
+            <a href="index.html#home">Home</a>
+            <a href="index.html#about">About</a>
+            <a href="index.html#services">Services</a>
+            <a href="projects.html">Projects</a>
+            <a href="blogs.html">Blogs</a>
+            <a href="my-orders.html" class="active">My Orders</a>
+            <a href="pricing.html">Pricing &amp; Quote</a>
+            <a href="index.html#contact">Contact</a>
+        </nav>
+    </aside>
+    <div class="drawer-backdrop"></div>
+
+    <main class="orders-main">
+        <div class="container my-orders-container">
+
+            <!-- Page Header Banner -->
+            <section class="orders-hero glass-panel">
+                <div>
+                    <span class="eyebrow">Client Portal</span>
+                    <h1>My Orders &amp; <span class="gradient-text">Updates</span></h1>
+                    <p class="section-sub">Track your pending payments, active builds, and live update request timelines in real time.</p>
+                </div>
+                <div class="orders-hero-actions">
+                    <a href="pricing.html" class="neu-btn primary small"><i class="fas fa-plus"></i> New Project</a>
+                    <a href="index.html" class="neu-btn small"><i class="fas fa-arrow-left"></i> Portfolio</a>
+                </div>
+            </section>
+
+            <!-- Pending Orders -->
+            <section class="orders-section">
+                <div class="orders-section-head">
+                    <h2><i class="fas fa-hourglass-half"></i> Pending Orders</h2>
+                    <p>Saved projects awaiting payment confirmation.</p>
+                </div>
+                <div id="pending-orders-container" class="orders-list-container">
+                    <div class="neu-card order-card loading-card" id="loading-pending-placeholder">
+                        <div class="spinner"></div>
+                        <p>Loading pending orders...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Active & Completed Projects -->
+            <section class="orders-section">
+                <div class="orders-section-head">
+                    <h2><i class="fas fa-layer-group"></i> Active &amp; Completed Projects</h2>
+                    <p>Request free updates for 1 year post-launch and track every update live.</p>
+                </div>
+                <div id="completed-orders-container" class="orders-list-container">
+                    <div class="neu-card order-card loading-card" id="loading-completed-placeholder">
+                        <div class="spinner"></div>
+                        <p>Loading project history...</p>
+                    </div>
+                </div>
+            </section>
+
         </div>
     </main>
 
+    <!-- Firebase SDKs -->
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
-    <script src="js/my-orders-script.js"></script>
+
+    <!-- Scripts -->
     <script src="js/script.js"></script>
+    <script src="js/my-orders-script.js"></script>
 </body>
 </html>

@@ -1,3 +1,8 @@
+/**
+ * @file Client Orders Dashboard — Real-Time Orders + Live Update Request Timeline
+ * @author Mujtaba Alam
+ * @version 7.0.0
+ */
 'use strict';
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -18,19 +23,105 @@ document.addEventListener('DOMContentLoaded', () => {
         mainContainer: document.querySelector('.my-orders-container')
     };
 
-    let db, auth;
-    const escapeHTML = (str) => { const div = document.createElement('div'); div.textContent = str == null ? '' : String(str); return div.innerHTML; };
+    const state = {
+        db: null,
+        auth: null,
+        orders: [],
+        updatesByOrder: new Map()
+    };
+
+    const escapeHTML = (str) => {
+        const div = document.createElement('div');
+        div.textContent = str == null ? '' : String(str);
+        return div.innerHTML;
+    };
+
     const formatCurrency = (amount = 0) => `₹${Number(amount).toLocaleString('en-IN')}`;
+
+    const formatDate = (ts) => {
+        if (!ts || typeof ts.toDate !== 'function') return 'Just now';
+        return ts.toDate().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+    };
 
     const initFirebase = () => {
         try {
             if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
-            auth = firebase.auth();
-            db = firebase.firestore();
+            state.auth = firebase.auth();
+            state.db = firebase.firestore();
             return true;
-        } catch {
-            if (DOM.pendingPlaceholder) DOM.pendingPlaceholder.innerHTML = `<p class="status-error">Unable to connect to services. Please refresh.</p>`;
+        } catch (err) {
+            console.error('Firebase init failed:', err);
+            if (DOM.pendingPlaceholder) {
+                DOM.pendingPlaceholder.innerHTML = `<p class="status-error">Unable to connect to services. Please refresh.</p>`;
+            }
             return false;
+        }
+    };
+
+    // Real-time listeners for BOTH orders and update_requests
+    const subscribeToUserData = (userId) => {
+        state.db.collection('orders')
+            .where('userId', '==', userId)
+            .orderBy('createdAt', 'desc')
+            .onSnapshot(
+                (snapshot) => {
+                    state.orders = snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
+                    renderAll();
+                },
+                (err) => {
+                    console.error('Orders listener error:', err);
+                    DOM.pendingPlaceholder.innerHTML = `<p class="status-error">Could not load your orders.</p>`;
+                    DOM.completedPlaceholder.style.display = 'none';
+                }
+            );
+
+        state.db.collection('update_requests')
+            .where('userId', '==', userId)
+            .onSnapshot(
+                (snapshot) => {
+                    const grouped = new Map();
+                    const allUpdates = snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
+
+                    // Sort newest first on client (avoids needing an extra composite index)
+                    allUpdates.sort((a, b) => (b.requestedAt?.seconds || 0) - (a.requestedAt?.seconds || 0));
+
+                    allUpdates.forEach((req) => {
+                        if (!grouped.has(req.orderId)) grouped.set(req.orderId, []);
+                        grouped.get(req.orderId).push(req);
+                    });
+
+                    state.updatesByOrder = grouped;
+                    renderAll();
+                },
+                (err) => console.error('Update requests listener error:', err)
+            );
+    };
+
+    const renderAll = () => {
+        const pending = [];
+        const completed = [];
+
+        state.orders.forEach((order) => {
+            if (order.status === 'Pending Payment') pending.push(order);
+            else completed.push(order);
+        });
+
+        if (pending.length) {
+            DOM.pendingContainer.innerHTML = pending.map(buildPendingCard).join('');
+        } else {
+            DOM.pendingContainer.innerHTML = `
+                <div class="neu-card order-card">
+                    <p>No pending orders. <a href="pricing.html">Start a new project</a>.</p>
+                </div>`;
+        }
+
+        if (completed.length) {
+            DOM.completedContainer.innerHTML = completed.map(buildCompletedCard).join('');
+        } else {
+            DOM.completedContainer.innerHTML = `
+                <div class="neu-card order-card">
+                    <p>Your active and completed projects will appear here.</p>
+                </div>`;
         }
     };
 
@@ -42,12 +133,56 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="order-card-info">
                     <h3>${escapeHTML(order.selectedTemplate || 'Custom Project')}</h3>
                     <p><strong>Total Price:</strong> ${formatCurrency(total)}</p>
-                    <p><strong>Status:</strong> <span class="status-badge pending">${escapeHTML(order.status || 'Pending Payment')}</span></p>
+                    <p><strong>Status:</strong> <span class="status-badge pending">${escapeHTML(order.status)}</span></p>
                 </div>
                 <div class="order-card-actions">
                     <button class="neu-btn primary small pay-now-btn" data-order-id="${safeId}">Pay Now</button>
                 </div>
             </article>`;
+    };
+
+    // Renders the live 3-step timeline for each update request
+    const buildUpdateTimelineHTML = (requests) => {
+        if (!requests || !requests.length) return '';
+
+        const itemsHTML = requests.map((req) => {
+            const status = req.status || 'Pending Review';
+            const isRejected = status === 'Rejected';
+            const stepIndex = status === 'Completed' ? 2 : (status === 'In Progress' || status === 'Processing') ? 1 : 0;
+
+            const stepper = isRejected
+                ? `<div class="timeline-rejected"><i class="fas fa-times-circle"></i> Request Rejected</div>`
+                : `
+                <div class="update-stepper">
+                    <div class="u-step ${stepIndex >= 0 ? 'done' : ''} ${stepIndex === 0 ? 'current' : ''}">
+                        <span class="u-dot"></span><span class="u-label">Pending</span>
+                    </div>
+                    <div class="u-line ${stepIndex >= 1 ? 'done' : ''}"></div>
+                    <div class="u-step ${stepIndex >= 1 ? 'done' : ''} ${stepIndex === 1 ? 'current' : ''}">
+                        <span class="u-dot"></span><span class="u-label">In Progress</span>
+                    </div>
+                    <div class="u-line ${stepIndex >= 2 ? 'done' : ''}"></div>
+                    <div class="u-step ${stepIndex >= 2 ? 'done' : ''} ${stepIndex === 2 ? 'current' : ''}">
+                        <span class="u-dot"></span><span class="u-label">Completed</span>
+                    </div>
+                </div>`;
+
+            return `
+                <div class="update-timeline-item neu-inset">
+                    <div class="update-item-top">
+                        <span class="update-date"><i class="far fa-clock"></i> ${formatDate(req.requestedAt)}</span>
+                        <span class="update-pill status-${status.toLowerCase().replace(/\s+/g, '-')}">${escapeHTML(status)}</span>
+                    </div>
+                    <p class="update-text">${escapeHTML(req.updateRequestText)}</p>
+                    ${stepper}
+                </div>`;
+        }).join('');
+
+        return `
+            <div class="order-updates-history">
+                <h4><i class="fas fa-stream"></i> Update Request Timeline (${requests.length})</h4>
+                <div class="update-timeline-list">${itemsHTML}</div>
+            </div>`;
     };
 
     const buildCompletedCard = (order) => {
@@ -59,9 +194,12 @@ document.addEventListener('DOMContentLoaded', () => {
             oneYearLater.setFullYear(oneYearLater.getFullYear() + 1);
             isEligible = new Date() < oneYearLater;
         }
+
         const actionMarkup = isEligible
             ? `<button class="neu-btn small request-update-btn" data-order-id="${safeId}">Request Update</button>`
             : `<button class="neu-btn small" disabled>Request Update</button><p class="disabled-reason">1-year free update window ended.</p>`;
+
+        const requests = state.updatesByOrder.get(order.id) || [];
 
         return `
             <article class="neu-card order-card">
@@ -71,38 +209,22 @@ document.addEventListener('DOMContentLoaded', () => {
                     <p><strong>Status:</strong> <span class="status-badge ${order.status === 'Completed' ? 'completed' : 'active'}">${escapeHTML(order.status || 'In Progress')}</span></p>
                 </div>
                 <div class="order-card-actions">${actionMarkup}</div>
+
                 <div class="update-form" id="update-form-${safeId}" style="display:none;">
                     <textarea class="neu-inset" placeholder="Describe the updates you need (min. 15 characters)..."></textarea>
                     <button class="neu-btn primary small submit-update-btn" data-order-id="${safeId}">Submit Request</button>
                     <p class="update-status-message" aria-live="polite"></p>
                 </div>
-            </article>`;
-    };
 
-    const fetchUserOrders = async (userId) => {
-        try {
-            const snapshot = await db.collection('orders').where('userId', '==', userId).orderBy('createdAt', 'desc').get();
-            const pending = [], completed = [];
-            snapshot.forEach((doc) => {
-                const order = { id: doc.id, ...doc.data() };
-                if (order.status === 'Pending Payment') pending.push(order);
-                else completed.push(order);
-            });
-            if (pending.length) DOM.pendingContainer.innerHTML = pending.map(buildPendingCard).join('');
-            else DOM.pendingPlaceholder.innerHTML = `<p>No pending orders. <a href="pricing.html">Start a new project</a>.</p>`;
-            if (completed.length) DOM.completedContainer.innerHTML = completed.map(buildCompletedCard).join('');
-            else DOM.completedPlaceholder.innerHTML = `<p>Your active and completed projects will appear here.</p>`;
-        } catch {
-            DOM.pendingPlaceholder.innerHTML = `<p class="status-error">Could not load your orders. Please try again later.</p>`;
-            DOM.completedPlaceholder.style.display = 'none';
-        }
+                ${buildUpdateTimelineHTML(requests)}
+            </article>`;
     };
 
     const handlePayNow = async (btn, orderId) => {
         btn.disabled = true;
         btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading...';
         try {
-            const doc = await db.collection('orders').doc(orderId).get();
+            const doc = await state.db.collection('orders').doc(orderId).get();
             if (!doc.exists) throw new Error('Order not found.');
             const data = doc.data();
             localStorage.setItem('checkoutData', JSON.stringify({
@@ -125,35 +247,43 @@ document.addEventListener('DOMContentLoaded', () => {
         const textarea = form.querySelector('textarea');
         const statusEl = form.querySelector('.update-status-message');
         const text = textarea.value.trim();
+
         if (text.length < 15) {
             statusEl.textContent = 'Please provide at least 15 characters describing the update.';
             statusEl.className = 'update-status-message status-error';
             return;
         }
+
         btn.disabled = true;
         btn.textContent = 'Submitting...';
+
         try {
-            await db.collection('update_requests').add({
-                orderId, updateRequestText: text,
+            await state.db.collection('update_requests').add({
+                orderId,
+                updateRequestText: text,
                 requestedAt: firebase.firestore.FieldValue.serverTimestamp(),
-                status: 'Pending Review', userId: auth.currentUser.uid
+                status: 'Pending Review',
+                userId: state.auth.currentUser.uid
             });
-            statusEl.textContent = 'Update request submitted successfully!';
-            statusEl.className = 'update-status-message status-success';
-            textarea.disabled = true;
-            btn.textContent = 'Submitted';
-        } catch {
+            textarea.value = '';
+            form.style.display = 'none';
+            // Timeline updates automatically via onSnapshot!
+        } catch (err) {
+            console.error('Update request error:', err);
             statusEl.textContent = 'Failed to submit request. Please try again.';
             statusEl.className = 'update-status-message status-error';
+        } finally {
             btn.disabled = false;
             btn.textContent = 'Submit Request';
         }
     };
 
     if (!initFirebase()) return;
-    auth.onAuthStateChanged((user) => {
-        if (user) fetchUserOrders(user.uid);
-        else {
+
+    state.auth.onAuthStateChanged((user) => {
+        if (user) {
+            subscribeToUserData(user.uid);
+        } else {
             DOM.pendingPlaceholder.innerHTML = `<p>Please <a href="login-customer.html?redirect=my-orders.html">login or create an account</a> to view your orders.</p>`;
             DOM.completedPlaceholder.style.display = 'none';
         }
@@ -163,6 +293,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const btn = e.target.closest('button');
         const orderId = btn?.dataset.orderId;
         if (!btn || !orderId) return;
+
         if (btn.classList.contains('pay-now-btn')) handlePayNow(btn, orderId);
         if (btn.classList.contains('request-update-btn')) {
             const form = document.getElementById(`update-form-${orderId}`);
