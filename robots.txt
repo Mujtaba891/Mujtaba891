@@ -1,39 +1,60 @@
-# ===============================
-# Robots.txt for Mujtaba Alam
+# ============================================================
+# Robots.txt for Mujtaba Alam — Founder, AI Engineer & Researcher
 # Website: https://mujtabaalam.vercel.app
-# Purpose: SEO + Image Indexing
-# ===============================
+# Purpose: Traditional SEO, Google Images & AI Search (GEO/AIO)
+# ============================================================
 
 User-agent: *
 Allow: /
-
-# ---- Allow Important Assets ----
 Allow: /css/
 Allow: /js/
 Allow: /images/
-Allow: /Template%20Images/
-Allow: /Templates/
+Allow: /llms.txt
 
-# ---- Explicitly Allow Images for Google Images ----
-Allow: /*.jpg$
-Allow: /*.jpeg$
-Allow: /*.png$
+# Explicitly Allow All Image Formats for Google Images
 Allow: /*.webp$
+Allow: /*.svg$
 
-# ---- Block Non-SEO / Private Areas ----
+# Block Private, Auth, API & Transactional Routes
 Disallow: /admin/
+Disallow: /api/
 Disallow: /login.html
 Disallow: /login-customer.html
 Disallow: /checkout.html
-Disallow: /preview.html
 Disallow: /my-orders.html
-
-# ---- Block VS Code / System Files ----
+Disallow: /order.html
+Disallow: /service-order.html
+Disallow: /.env
 Disallow: /.vscode/
-
-# ---- Prevent Duplicate / Noise ----
 Disallow: /*?*
-Disallow: /*.json$
 
-# ---- Sitemap Location ----
+# Explicitly Allow Google & AI Search / Answer Engine Crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /images/
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Sitemap
 Sitemap: https://mujtabaalam.vercel.app/sitemap.xml

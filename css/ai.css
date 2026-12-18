@@ -1,0 +1,200 @@
+/* ==========================================================================
+   Zainin AI Floating Widget — Animated SVG Icon + Glassmorphic Panel
+   ========================================================================== */
+
+#ai-assistant-fab {
+    position: fixed;
+    bottom: 26px;
+    right: 26px;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.9);
+    background: var(--bg, #eef2f7);
+    box-shadow: -6px -6px 16px rgba(255, 255, 255, 0.95), 6px 6px 18px rgba(37, 99, 235, 0.22);
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 9990;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    animation: fabFloat 3.6s ease-in-out infinite;
+}
+
+#ai-assistant-fab:hover {
+    transform: translateY(-4px) scale(1.07);
+    box-shadow: -6px -6px 18px rgba(255, 255, 255, 1), 8px 12px 26px rgba(37, 99, 235, 0.32);
+}
+
+#ai-assistant-fab .ai-svg-icon {
+    display: block;
+    overflow: visible;
+}
+
+#ai-assistant-fab .ai-ring-outer {
+    transform-origin: 32px 32px;
+    animation: aiSpin 9s linear infinite;
+}
+
+#ai-assistant-fab .ai-star-main {
+    transform-origin: 32px 32px;
+    animation: aiPulse 2.4s ease-in-out infinite;
+}
+
+#ai-assistant-fab .ai-spark-dot {
+    animation: aiBlink 1.8s ease-in-out infinite;
+}
+
+@keyframes fabFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+@keyframes aiSpin {
+    to { transform: rotate(360deg); }
+}
+@keyframes aiPulse {
+    0%, 100% { transform: scale(0.92); opacity: 0.9; }
+    50% { transform: scale(1.08); opacity: 1; }
+}
+@keyframes aiBlink {
+    0%, 100% { opacity: 0.35; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.15); }
+}
+
+#ai-chat-container {
+    position: fixed;
+    bottom: 102px;
+    right: 26px;
+    width: min(375px, calc(100vw - 28px));
+    height: min(520px, 72vh);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 9995;
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.28s var(--ease, ease), transform 0.28s var(--ease, ease), visibility 0.28s;
+}
+
+#ai-chat-container.active {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.ai-chat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-color);
+    background: rgba(255, 255, 255, 0.65);
+}
+.ai-title { display: flex; align-items: center; gap: 10px; }
+.ai-chat-header h3 { font-size: 1.05rem; margin: 0; }
+
+#ai-chat-close-btn {
+    background: none;
+    border: none;
+    font-size: 1.65rem;
+    color: var(--muted);
+    cursor: pointer;
+    line-height: 1;
+}
+#ai-chat-close-btn:hover { color: var(--danger); }
+
+#ai-chat-messages {
+    flex: 1;
+    padding: 18px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.chat-message {
+    padding: 11px 16px;
+    border-radius: 18px;
+    max-width: 86%;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    word-wrap: break-word;
+}
+.user-message {
+    align-self: flex-end;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: #fff;
+    border-bottom-right-radius: 6px;
+}
+.ai-message {
+    align-self: flex-start;
+    background: var(--bg);
+    color: var(--heading);
+    box-shadow: var(--neu-out-sm);
+    border-bottom-left-radius: 6px;
+}
+
+.typing-indicator { display: flex; gap: 5px; align-items: center; }
+.typing-indicator span {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--primary);
+    animation: aiBounce 1.3s infinite ease-in-out both;
+}
+.typing-indicator span:nth-child(2) { animation-delay: 0.16s; }
+.typing-indicator span:nth-child(3) { animation-delay: 0.32s; }
+@keyframes aiBounce {
+    0%, 80%, 100% { transform: scale(0.3); opacity: 0.5; }
+    40% { transform: scale(1); opacity: 1; }
+}
+
+#ai-suggestion-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0 16px 12px;
+}
+.suggestion-chip {
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--primary);
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(37, 99, 235, 0.25);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.suggestion-chip:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
+#ai-chat-form {
+    display: flex;
+    gap: 10px;
+    padding: 12px 14px;
+    border-top: 1px solid var(--border-color);
+    background: rgba(255, 255, 255, 0.5);
+}
+#ai-chat-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 10px 16px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-sans);
+    font-size: 0.92rem;
+    color: var(--heading);
+    min-width: 0;
+}
+#ai-chat-input:focus {
+    box-shadow: var(--neu-in), 0 0 0 2px rgba(37, 99, 235, 0.35);
+}
+
+@media (max-width: 480px) {
+    #ai-assistant-fab { bottom: 18px; right: 18px; width: 56px; height: 56px; }
+    #ai-chat-container { right: 14px; bottom: 86px; }
+}

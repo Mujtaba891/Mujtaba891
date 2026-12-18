@@ -1,89 +1,92 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset
-  xmlns="https://www.sitemaps.org/schemas/sitemap/0.9"
-  xmlns:image="https://www.google.com/schemas/sitemap-image/1.1">
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 
-  <!-- ================= HOME PAGE ================= -->
+  <!-- ================= HOME (Hero, Ventures, About, Services, Contact) ================= -->
   <url>
     <loc>https://mujtabaalam.vercel.app/</loc>
-    <priority>1.0</priority>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
 
     <image:image>
-      <image:loc>https://mujtabaalam.vercel.app/images/mujtaba.jpg</image:loc>
-      <image:title>Mujtaba Alam Web Developer Kashmir</image:title>
+      <image:loc>https://mujtabaalam.vercel.app/images/mujtaba.webp</image:loc>
+      <image:title>Mujtaba Alam — Founder, AI Engineer and AI Researcher</image:title>
+      <image:caption>Portrait of Mujtaba Alam, Founder of MD Colab and Influxra, AI Engineer and Researcher from Kashmir, India.</image:caption>
     </image:image>
 
     <image:image>
-      <image:loc>https://mujtabaalam.vercel.app/images/faith.jpg</image:loc>
-      <image:title>Faith and Learning - Mujtaba Alam</image:title>
+      <image:loc>https://mujtabaalam.vercel.app/images/learn.webp</image:loc>
+      <image:title>Mujtaba Alam AI Engineering Workspace</image:title>
+      <image:caption>Development setup and continuous AI systems research workspace of Mujtaba Alam.</image:caption>
     </image:image>
 
     <image:image>
-      <image:loc>https://mujtabaalam.vercel.app/images/learn.jpg</image:loc>
-      <image:title>Learning Web Development</image:title>
+      <image:loc>https://mujtabaalam.vercel.app/images/faith.webp</image:loc>
+      <image:title>Reflection and Grounding — Mujtaba Alam</image:title>
+      <image:caption>Quiet reflection and study beyond engineering.</image:caption>
+    </image:image>
+
+    <image:image>
+      <image:loc>https://mujtabaalam.vercel.app/images/teacher.webp</image:loc>
+      <image:title>Mujtaba Alam Mentoring and Sharing Knowledge</image:title>
+      <image:caption>Mujtaba Alam mentoring students in web development and AI engineering.</image:caption>
     </image:image>
   </url>
 
-  <!-- ================= MAIN PAGES ================= -->
-  <url>
-    <loc>https://mujtabaalam.vercel.app/about.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://mujtabaalam.vercel.app/services.html</loc>
-    <priority>0.8</priority>
-  </url>
-
+  <!-- ================= PROJECTS & OPEN SOURCE ================= -->
   <url>
     <loc>https://mujtabaalam.vercel.app/projects.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
 
     <image:image>
-      <image:loc>https://mujtabaalam.vercel.app/images/ORA.png</image:loc>
-      <image:title>ORA Docs App SaaS Project</image:title>
+      <image:loc>https://mujtabaalam.vercel.app/images/MD_Colab.webp</image:loc>
+      <image:title>MD Colab Ecosystem &amp; Zainin AI by Mujtaba Alam</image:title>
+      <image:caption>MD Colab AI-driven developer and creator ecosystem featuring MD Workspace, MD TalentX, Ora Docs, and Zainin AI.</image:caption>
     </image:image>
 
     <image:image>
-      <image:loc>https://mujtabaalam.vercel.app/images/AG.png</image:loc>
-      <image:title>Article Globe Blogging Website</image:title>
+      <image:loc>https://mujtabaalam.vercel.app/images/AG.webp</image:loc>
+      <image:title>Article Globe — 3D Spatial Journalism Platform</image:title>
+      <image:caption>Article Globe, a 3D WebGL spatial journalism and open publishing platform built with React 19, TypeScript, and Three.js.</image:caption>
     </image:image>
 
     <image:image>
-      <image:loc>https://mujtabaalam.vercel.app/images/BH.png</image:loc>
-      <image:title>Baba Hardware Business Website</image:title>
+      <image:loc>https://mujtabaalam.vercel.app/images/Influxra.webp</image:loc>
+      <image:title>Influxra — AI Video Production Studio</image:title>
+      <image:caption>Influxra AI video studio founded by Mujtaba Alam for commercial video ads and motion graphics.</image:caption>
+    </image:image>
+
+    <image:image>
+      <image:loc>https://mujtabaalam.vercel.app/images/BCM.webp</image:loc>
+      <image:title>Beig Copper Mart E-Commerce Platform</image:title>
+      <image:caption>Custom e-commerce storefront engineered by Mujtaba Alam for traditional Kashmiri copperware.</image:caption>
+    </image:image>
+
+    <image:image>
+      <image:loc>https://mujtabaalam.vercel.app/images/hsslarnoo.webp</image:loc>
+      <image:title>HSS Larnoo Digital Portal</image:title>
+      <image:caption>Web portal built for Government Higher Secondary School Larnoo by Mujtaba Alam.</image:caption>
     </image:image>
   </url>
 
+  <!-- ================= BLOGS & RESEARCH LOGS ================= -->
   <url>
-    <loc>https://mujtabaalam.vercel.app/templates.html</loc>
-    <priority>0.8</priority>
-
-    <image:image>
-      <image:loc>https://mujtabaalam.vercel.app/Template%20Images/CLINIC.png</image:loc>
-      <image:title>Clinic Website Template</image:title>
-    </image:image>
-
-    <image:image>
-      <image:loc>https://mujtabaalam.vercel.app/Template%20Images/daycare-website-template.png</image:loc>
-      <image:title>Daycare Website Template</image:title>
-    </image:image>
-
-    <image:image>
-      <image:loc>https://mujtabaalam.vercel.app/Template%20Images/educenter-master.png</image:loc>
-      <image:title>Educenter School Website Template</image:title>
-    </image:image>
+    <loc>https://mujtabaalam.vercel.app/blogs.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
   </url>
 
+  <!-- ================= PRICING ================= -->
   <url>
     <loc>https://mujtabaalam.vercel.app/pricing.html</loc>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://mujtabaalam.vercel.app/contact.html</loc>
-    <priority>0.7</priority>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
 
 </urlset>

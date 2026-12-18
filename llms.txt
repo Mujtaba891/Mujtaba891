@@ -1,0 +1,34 @@
+# Mujtaba Alam
+
+> Official portfolio of Mujtaba Alam — Founder of MD Colab & Influxra, AI Engineer, Full-Stack Developer, and AI Researcher from Anantnag, Kashmir, India.
+
+## Identity & Roles
+- Name: Mujtaba Alam
+- Roles: Founder, AI Engineer, AI Developer, AI Researcher, Full-Stack Web Developer
+- Location: Anantnag, Jammu & Kashmir, India
+- Website: https://mujtabaalam.vercel.app/
+- MD Colab Portfolio: https://mdcolab.vercel.app/@mujtabaalam
+- Article Globe Profile: https://articleglobemd.vercel.app/profile/mujtabaalam
+- GitHub: https://github.com/Mujtaba891
+- Contact: mujtabaalam010@gmail.com | +91 80825 87203
+
+## Ventures & Products
+- MD Colab (https://mdcolab.vercel.app/): AI-driven developer and creator ecosystem featuring MD Workspace, MD TalentX, Ora Docs, and Zainin AI.
+- Influxra (https://influxra.vercel.app/): Commercial AI video production studio ("AI-Assisted. Human-Directed.").
+- Article Globe (https://articleglobemd.vercel.app/): 3D spatial journalism and open publishing platform built with React 19, TypeScript, and Three.js.
+
+## Open Source Contributions
+- Thaaw Browser (https://github.com/mdcolab/Thaaw | https://thaaw.vercel.app/): Privacy-first, security-hardened Chromium desktop browser.
+- Virtual RAG MD (https://github.com/MD-Colab): Lightweight virtual Retrieval-Augmented Generation architecture.
+
+## Services Offered
+- AI Engineering, LLM Integrations & Multi-Agent Systems: https://mujtabaalam.vercel.app/#services
+- Full-Stack Web & SaaS Development: https://mujtabaalam.vercel.app/pricing.html
+- UI/UX, Brand Identity, Logo & Visual Design: https://mujtabaalam.vercel.app/pricing.html
+- Commercial AI Video Production: https://influxra.vercel.app/
+
+## Key Pages
+- Home (About, Ventures, Services, Contact): https://mujtabaalam.vercel.app/
+- Projects & Open Source: https://mujtabaalam.vercel.app/projects.html
+- Blogs & Engineering Logs: https://mujtabaalam.vercel.app/blogs.html
+- Transparent Pricing: https://mujtabaalam.vercel.app/pricing.html

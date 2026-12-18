@@ -3,55 +3,94 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Checkout | Mujtaba Alam</title>
-    <meta name="description" content="Complete your order and start your web development project.">
+    <title>Checkout — Mujtaba Alam</title>
+    <meta name="robots" content="noindex, nofollow">
     <link rel="icon" type="image/jpeg" href="images/mujtaba.jpg">
+
+    <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
-    <link rel="stylesheet" href="css/checkout-style.css">
-    <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-YRDWZHL5QX"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-  gtag('config', 'G-YRDWZHL5QX');
-</script>
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/checkout-style.css">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YRDWZHL5QX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-YRDWZHL5QX');
+    </script>
 </head>
 <body class="order-page-bg">
-    <div class="checkout-container neumorphic-outset">
-        <div class="checkout-header"><h2>Order Summary</h2><p>Review your project details and complete your order.</p></div>
-        <div id="order-summary-list" class="order-summary-list neumorphic-inset"><p>Loading details...</p></div>
-        
-        <div class="coupon-section">
-            <div class="coupon-input-group">
-                <input type="text" id="coupon-code-input" class="neumorphic-inset" placeholder="Enter Coupon Code">
-                <button id="apply-coupon-btn" class="neumorphic-btn">Apply</button>
-            </div>
-            <p id="coupon-status" class="coupon-status"></p>
-        </div>
+    <div class="bg-orb orb-1" aria-hidden="true"></div>
+    <div class="bg-orb orb-2" aria-hidden="true"></div>
 
-        <div class="total-price-section">
-            <div class="price-line"><span>Subtotal</span><span id="checkout-subtotal-price">₹0</span></div>
-            <div id="discount-display" class="price-line discount" style="display: none;"><span>Discount</span><span id="checkout-discount-amount">-₹0</span></div>
+    <main class="checkout-container">
+        <a href="my-orders.html" class="neu-btn small" style="align-self: flex-start;">
+            <i class="fas fa-arrow-left"></i> Back to Orders
+        </a>
+
+        <header class="checkout-header">
+            <span class="eyebrow">Secure Checkout</span>
+            <h2>Complete Your Order</h2>
+            <p>Review your summary and apply a coupon code if you have one.</p>
+        </header>
+
+        <!-- Order Summary -->
+        <section aria-label="Order Summary">
+            <div id="order-summary-list">
+                <div><span>Loading order...</span><strong>—</strong></div>
+            </div>
+        </section>
+
+        <!-- Coupon Code -->
+        <section aria-label="Apply Coupon">
+            <div class="coupon-input-group">
+                <input type="text" id="coupon-code-input" placeholder="Enter coupon code" autocomplete="off">
+                <button type="button" id="apply-coupon-btn" class="neu-btn small">Apply</button>
+            </div>
+            <p id="coupon-status" class="coupon-status" aria-live="polite"></p>
+        </section>
+
+        <!-- Price Breakdown -->
+        <section class="total-price-section" aria-label="Price Breakdown">
+            <div class="price-line">
+                <span>Subtotal</span>
+                <span id="checkout-subtotal-price">₹0</span>
+            </div>
+            <div class="price-line discount" id="discount-display" style="display: none;">
+                <span>Discount</span>
+                <span id="checkout-discount-amount">- ₹0</span>
+            </div>
             <hr>
             <div class="price-line total">
-                <p>Total Amount</p>
-                <h3 id="checkout-total-price">₹0</h3>
+                <p><strong>Total Payable</strong></p>
+                <span id="checkout-total-price">₹0</span>
             </div>
+        </section>
+
+        <!-- Razorpay Pay Button -->
+        <button type="button" id="rzp-button" class="neu-btn primary pay-button">
+            <i class="fas fa-lock"></i> Pay Securely with Razorpay
+        </button>
+
+        <div class="payment-methods-info">
+            <i class="fas fa-shield-halved"></i>
+            <span>256-bit Encrypted &bull; UPI, Cards &amp; NetBanking via Razorpay</span>
         </div>
+    </main>
 
-        <button id="rzp-button" class="neumorphic-btn primary large pay-button"><i class="fas fa-shield-alt"></i> Pay Securely</button>
-        <div class="payment-methods-info"><i class="fab fa-cc-visa"></i><i class="fab fa-cc-mastercard"></i><img src="https://razorpay.com/assets/images/upi-payment.png" alt="UPI" height="20"><i class="fas fa-university"></i><span>Cards, UPI & Net Banking Accepted</span></div>
-    </div>
-
+    <!-- Razorpay & Firebase SDKs (Auth included for Firestore Security Rules) -->
     <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+    <!-- Checkout Logic -->
     <script src="js/checkout-script.js"></script>
 </body>
 </html>

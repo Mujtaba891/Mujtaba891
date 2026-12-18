@@ -1,0 +1,20 @@
+/* Optional Testimonials Slider — White Neumorphic + Glassmorphic */
+.testimonial-section { padding: 64px 0; text-align: center; }
+.testimonial-container { overflow: hidden; width: 100%; }
+.testimonial-wrapper { display: flex; transition: transform 0.45s var(--ease); }
+.testimonial-card { min-width: 100%; padding: 16px; }
+
+.card-content {
+    padding: 32px;
+    text-align: left;
+    background: var(--surface-glass);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--glass-shadow);
+}
+.testimonial-text { font-size: 1.05rem; color: var(--heading); margin-bottom: 18px; }
+.author-info { display: flex; align-items: center; gap: 14px; padding-top: 16px; border-top: 1px solid var(--border-color); }
+.author-name { font-size: 1rem; margin: 0; }
+.author-title { font-size: 0.85rem; color: var(--muted); margin: 0; }
+.testimonial-nav { margin-top: 22px; display: flex; justify-content: center; gap: 16px; }

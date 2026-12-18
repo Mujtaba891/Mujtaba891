@@ -1,0 +1,85 @@
+/* Checkout Page — White Neumorphic + Glassmorphic */
+@import url('style.css');
+
+body.order-page-bg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 24px;
+}
+
+.checkout-container {
+    width: 100%;
+    max-width: 520px;
+    padding: 38px;
+    background: var(--surface-glass);
+    backdrop-filter: blur(18px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--glass-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.checkout-header { text-align: center; }
+.checkout-header h2 { font-size: 1.85rem; margin-bottom: 6px; }
+
+#order-summary-list {
+    padding: 18px 20px;
+    border-radius: var(--radius-md);
+    background: var(--bg);
+    box-shadow: var(--neu-in);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+#order-summary-list div {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.94rem;
+}
+#order-summary-list div:last-child { border-bottom: none; padding-bottom: 0; }
+
+.coupon-input-group { display: flex; gap: 10px; }
+#coupon-code-input {
+    flex: 1;
+    padding: 12px 16px;
+    border: none;
+    outline: none;
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    box-shadow: var(--neu-in);
+    font-family: var(--font-sans);
+    color: var(--heading);
+}
+.coupon-status { text-align: center; font-size: 0.88rem; font-weight: 600; margin-top: 8px; }
+.coupon-status.success { color: var(--success); }
+.coupon-status.error { color: var(--danger); }
+
+.total-price-section { display: flex; flex-direction: column; gap: 10px; }
+.price-line { display: flex; justify-content: space-between; font-size: 0.96rem; }
+.price-line.discount span:last-child { color: var(--success); font-weight: 700; }
+.total-price-section hr { border: none; height: 1px; background: var(--border-color); }
+.price-line.total { align-items: center; }
+#checkout-total-price { font-family: var(--font-display); font-size: 1.9rem; color: var(--primary); }
+
+.pay-button {
+    width: 100%;
+    padding: 15px 28px;
+    font-size: 1.05rem;
+    color: #fff;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    box-shadow: 0 10px 24px rgba(37, 99, 235, 0.28);
+}
+.payment-methods-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 0.82rem;
+    color: var(--muted);
+}

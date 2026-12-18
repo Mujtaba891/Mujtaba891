@@ -1,0 +1,36 @@
+/* Auth Pages (login.html & login-customer.html) */
+body.auth-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 24px;
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 430px;
+    padding: 40px 36px;
+}
+.auth-container h2 { margin-bottom: 8px; }
+.auth-sub { font-size: 0.92rem; color: var(--muted); margin-bottom: 24px; }
+
+.auth-container .form-group { margin-bottom: 18px; display: flex; flex-direction: column; gap: 6px; }
+.auth-container label { font-size: 0.86rem; font-weight: 600; color: var(--heading); }
+.auth-container input {
+    width: 100%;
+    padding: 13px 16px;
+    border: none;
+    outline: none;
+    font-family: var(--font-sans);
+    font-size: 0.96rem;
+    color: var(--heading);
+    border-radius: var(--radius-sm);
+}
+.auth-container input:focus {
+    box-shadow: var(--neu-in), 0 0 0 2px rgba(37, 99, 235, 0.35);
+}
+
+.error-message { color: var(--danger); font-size: 0.88rem; font-weight: 600; min-height: 20px; margin-bottom: 14px; }
+.auth-toggle-link { margin-top: 22px; text-align: center; font-size: 0.9rem; color: var(--muted); }
+.auth-toggle-link a { font-weight: 700; }
