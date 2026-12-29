@@ -200,11 +200,14 @@ document.addEventListener('DOMContentLoaded', () => {
             : `<button class="neu-btn small" disabled>Request Update</button><p class="disabled-reason">1-year free update window ended.</p>`;
 
         const requests = state.updatesByOrder.get(order.id) || [];
+        const giftBadge = order.isFreeOffer
+            ? ` <span class="status-badge gift"><i class="fas fa-gift"></i> New Year Gift${order.offerSlotNumber ? ` #${escapeHTML(order.offerSlotNumber)}` : ''}</span>`
+            : '';
 
         return `
             <article class="neu-card order-card">
                 <div class="order-card-info">
-                    <h3>${escapeHTML(order.selectedTemplate || 'Custom Project')}</h3>
+                    <h3>${escapeHTML(order.selectedTemplate || 'Custom Project')}${giftBadge}</h3>
                     <p><strong>Project ID:</strong> ${safeId}</p>
                     <p><strong>Status:</strong> <span class="status-badge ${order.status === 'Completed' ? 'completed' : 'active'}">${escapeHTML(order.status || 'In Progress')}</span></p>
                 </div>

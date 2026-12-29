@@ -135,6 +135,45 @@
             <p class="section-sub">Pick a website plan or start a brand &amp; design order directly.</p>
         </header>
 
+        <section class="pricing-section" aria-labelledby="new-year-offer-title">
+            <article class="pricing-card glass-panel new-year-offer-card" id="new-year-offer-card">
+                <div class="ny-offer-top">
+                    <span class="tag neu-inset ny-offer-badge" id="ny-offer-badge">
+                        <i class="fas fa-gift"></i> New Year Gift · First 20 Only
+                    </span>
+                    <span class="ny-offer-expiry" id="ny-offer-expiry">
+                        <i class="far fa-clock"></i> Ends 3 Jan 2027
+                    </span>
+                </div>
+                <div class="ny-offer-body">
+                    <div class="ny-offer-copy">
+                        <h2 id="new-year-offer-title">New Year Offer — <span class="gradient-text">Any 1 Service FREE</span></h2>
+                        <p class="section-sub">Pick 1 service (Website, AI Video, Logo Design, or Brand Design) at ₹0. Direct order confirmation — no checkout needed.</p>
+                        <ul class="pricing-features ny-offer-features">
+                            <li><i class="fas fa-check"></i> 1 service per user (Website, AI Video, Logo Design, or Brand Design)</li>
+                            <li><i class="fas fa-check"></i> Direct order confirmation (checkout skipped)</li>
+                            <li class="ny-excluded"><i class="fas fa-ban"></i> <strong>Domain &amp; Hosting disabled</strong> (free subdomain only)</li>
+                        </ul>
+                    </div>
+                    <div class="ny-offer-action">
+                        <div class="pricing-price ny-price">₹0 <span class="ny-price-note">FREE</span></div>
+                        <div class="ny-slots-wrap" aria-live="polite">
+                            <div class="ny-slots-meta">
+                                <span id="ny-slots-text">Checking live slots...</span>
+                                <strong id="ny-slots-count">— / 20</strong>
+                            </div>
+                            <div class="ny-slots-bar neu-inset">
+                                <div class="ny-slots-fill" id="ny-slots-fill" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                        <a href="order.html?plan=new-year" id="ny-offer-cta" class="neu-btn primary">
+                            <i class="fas fa-gift"></i> Claim Free Gift
+                        </a>
+                    </div>
+                </div>
+            </article>
+        </section>
+
         <section class="pricing-section" aria-labelledby="website-pricing">
             <div class="section-head">
                 <h2 id="website-pricing">Website &amp; SaaS Development</h2>
@@ -272,6 +311,9 @@
             </button>
         </form>
     </div>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="js/pricing-offer.js"></script>
     <script src="js/Ai-asistant.js"></script>
 </body>
 </html>

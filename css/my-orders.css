@@ -146,6 +146,14 @@ body.orders-page {
     color: var(--success);
 }
 
+.status-badge.gift {
+    background: rgba(16, 185, 129, 0.14);
+    color: var(--success);
+    gap: 5px;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
 .disabled-reason {
     font-size: 0.8rem;
     color: var(--muted);

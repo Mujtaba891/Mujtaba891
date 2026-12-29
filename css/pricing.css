@@ -50,9 +50,100 @@
 .pricing-card .neu-btn { width: 100%; margin-top: auto; }
 .pricing-note { margin-top: 40px; font-size: 0.9rem; color: var(--muted); }
 
+/* New Year Offer Banner Card */
+.new-year-offer-card {
+    border: 1.5px solid rgba(37, 99, 235, 0.45);
+    padding: 32px 34px;
+    gap: 20px;
+}
+.new-year-offer-card.offer-closed {
+    opacity: 0.82;
+    border-color: var(--border-color);
+}
+.ny-offer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.ny-offer-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--primary);
+    font-weight: 700;
+}
+.ny-offer-expiry {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.ny-offer-body {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 32px;
+    flex-wrap: wrap;
+}
+.ny-offer-copy { flex: 1.6 1 320px; }
+.ny-offer-copy h2 { font-size: clamp(1.45rem, 2.8vw, 1.95rem); margin-bottom: 10px; }
+.ny-offer-features { margin: 18px 0 0; }
+.ny-offer-features li.ny-excluded { color: var(--danger); }
+.ny-offer-features li.ny-excluded i { color: var(--danger); }
+.ny-offer-action {
+    flex: 1 1 260px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.ny-price {
+    margin-bottom: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 2.3rem;
+}
+.ny-price-note {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--success);
+    letter-spacing: 0.04em;
+}
+.ny-slots-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+.ny-slots-meta strong { color: var(--heading); }
+.ny-slots-bar {
+    width: 100%;
+    height: 10px;
+    border-radius: 99px;
+    padding: 2px;
+    overflow: hidden;
+}
+.ny-slots-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    transition: width 0.35s ease;
+}
+.new-year-offer-card .neu-btn.disabled,
+.new-year-offer-card .neu-btn[aria-disabled="true"] {
+    pointer-events: none;
+    opacity: 0.6;
+}
+
 @media (max-width: 992px) {
     .website-grid, .creative-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
     .website-grid, .creative-grid { grid-template-columns: 1fr; }
+    .new-year-offer-card { padding: 24px 20px; }
 }

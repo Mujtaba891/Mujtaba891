@@ -60,6 +60,62 @@ body.order-page-bg {
     color: var(--primary);
     border-color: rgba(37, 99, 235, 0.35);
 }
+.options-grid input:disabled + .option-label,
+.option-label.is-disabled {
+    opacity: 0.52;
+    cursor: not-allowed;
+    color: var(--muted);
+    background: rgba(148, 163, 184, 0.12);
+}
+.option-disabled-tag {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--danger);
+}
+.offer-note-banner {
+    grid-column: 1 / -1;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--primary);
+    background: rgba(37, 99, 235, 0.08);
+    border: 1px solid rgba(37, 99, 235, 0.22);
+}
+.offer-note-banner.warning {
+    color: var(--danger);
+    background: rgba(239, 68, 68, 0.08);
+    border-color: rgba(239, 68, 68, 0.25);
+}
+.offer-confirm-card {
+    text-align: center;
+    padding: 36px 28px;
+}
+.offer-confirm-icon {
+    font-size: 3rem;
+    color: var(--success);
+    margin-bottom: 14px;
+}
+.offer-confirm-card h2 {
+    margin-bottom: 10px;
+}
+.offer-confirm-meta {
+    margin: 20px auto 26px;
+    max-width: 460px;
+    padding: 16px 20px;
+    border-radius: var(--radius-sm);
+    text-align: left;
+    display: grid;
+    gap: 8px;
+    font-size: 0.92rem;
+}
+.offer-confirm-meta div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
 
 .full-width-input, .contact-form-grid input {
     width: 100%;
